@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>The Magic Concert Ticket</title>
+</head>
+<body style="background-color: white; color: black; font-family: Arial, sans-serif; text-align: center; margin-top: 80px;">
+
+  <!-- 畫面一：輸入偶像名稱 -->
+  <div id="step1">
+    <h1>The Magic Concert Ticket</h1>
+    <p>演唱會門票太難搶到了嗎？<br>輸入偶像/團體名稱，直接幫你印出第一排門票！</p>
+    <input type="text" id="idolName" placeholder="例如：五月天、BLACKPINK" style="padding: 8px; font-size: 16px;">
+    <button onclick="showConcert()" style="padding: 8px 16px; font-size: 16px;">馬上搶票</button>
+  </div>
+
+  <!-- 畫面二：專屬演唱會門票 -->
+  <div id="step2" style="display: none;">
+    <h2>搶票成功！</h2>
+    <div style="border: 3px dashed black; padding: 25px; max-width: 450px; margin: 20px auto; background-color: #fffdf5;">
+      <p style="margin: 0; font-size: 14px; letter-spacing: 2px;">VIP CONCERT TICKET</p>
+      <h1 id="displayName" style="margin: 15px 0;">IDOL 演唱會</h1>
+      <p style="margin: 5px 0;"><b>日期/時間：</b>幸運兒任何時間都能看</p>
+      <p style="margin: 5px 0;"><b>座位：</b>搖滾區 第一排</p>
+      <p style="margin: 5px 0;"><b>票價：</b>幸運兒免費 不需付錢，主辦會付</p>
+    </div>
+    <button onclick="reset()" style="padding: 8px 16px; font-size: 16px;">再搶一張</button>
+  </div>
+
+  <script>
+    function showConcert() {
+      let name = document.getElementById("idolName").value;
+      if (name === "") return;
+      document.getElementById("displayName").innerText = name + " 演唱會";
+      document.getElementById("step1").style.display = "none";
+      document.getElementById("step2").style.display = "block";
+    }
+
+    function reset() {
+      document.getElementById("idolName").value = "";
+      document.getElementById("step2").style.display = "none";
+      document.getElementById("step1").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
